@@ -22,7 +22,10 @@ weather as (
 
 select
     air.observed_at_utc,
-    cast(timezone('Europe/Zurich', air.observed_at_utc) as date) as observed_date_local,
+    -- observed_at_utc is a naive UTC timestamp: first mark it as UTC, then convert to Zurich time.
+    -- (Passing the naive value straight to timezone('Europe/Zurich', ...) would read it as local
+    -- time and make the result depend on the session time zone of the machine running dbt.)
+    cast(timezone('Europe/Zurich', timezone('UTC', air.observed_at_utc)) as date) as observed_date_local,
     air.station_name,
     air.pm10_ugm3,
     air.pm25_ugm3,
