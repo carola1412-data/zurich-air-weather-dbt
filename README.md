@@ -43,6 +43,6 @@ Schema tests (`not_null`, `unique`) on keys, plus singular tests in `tests/` for
 
 ## Known limitations
 
-- The staging model for air quality assumes the CSV columns `Datum`, `Standort`, `Parameter`, `Intervall`, `Einheit`, `Wert`, `Status`. This could not be checked against the live CSV when the project was written. After the first real load, `scripts/ingest.py` prints the actual column names: compare them and adjust `models/staging/stg_air_quality_hourly.sql` if they differ.
+- The air-quality staging model relies on the CSV columns `Datum`, `Standort`, `Parameter`, `Intervall`, `Einheit`, `Wert`, `Status`. They matched the live 2024 file when it was loaded with `scripts/ingest.py`. If Stadt Zürich changes the format, `ingest.py` prints the actual column names so you can adjust `models/staging/stg_air_quality_hourly.sql`.
 - The weather is one point for the city centre (47.3769, 8.5417), not per station.
 - Only PM10, PM2.5, NO2 and O3 are pivoted in the marts.
