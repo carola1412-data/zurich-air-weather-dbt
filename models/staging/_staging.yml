@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_weather_hourly
+    description: Typed and renamed hourly weather for Zurich, one row per hour (UTC).
+    columns:
+      - name: observed_at_utc
+        description: Start of the hour, UTC.
+        data_tests:
+          - unique
+          - not_null
+      - name: temperature_c
+        description: Air temperature at 2 m, degrees Celsius.
+      - name: precipitation_mm
+        description: Precipitation in the preceding hour, mm.
+      - name: wind_speed_kmh
+        description: Wind speed at 10 m, km/h.
+      - name: relative_humidity_pct
+        description: Relative humidity at 2 m, percent.
+      - name: pressure_hpa
+        description: Mean sea-level pressure, hPa.
+
+  - name: stg_air_quality_hourly
+    description: >
+      Typed hourly air-quality measurements, one row per station, pollutant and hour (UTC).
+      Rows with missing or negative values are removed.
+    columns:
+      - name: observed_at_utc
+        data_tests:
+          - not_null
+      - name: station_name
+        data_tests:
+          - not_null
+      - name: pollutant
+        description: Pollutant code, upper case (PM10, PM2.5, NO2, O3, ...).
+        data_tests:
+          - not_null
+      - name: value
+        description: Hourly mean concentration, in the unit given by `unit`.
+        data_tests:
+          - not_null

@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Raw tables loaded by `scripts/ingest.py` (real data) or
+      `scripts/make_sample_data.py` (synthetic data for local testing).
+    schema: raw
+    tables:
+      - name: weather_hourly
+        description: Hourly weather for Zurich from the Open-Meteo Historical Weather API, timestamps in UTC.
+      - name: air_quality_hourly
+        description: >
+          Hourly air-quality measurements per station from Stadt Zürich Open Data (CC0).
+          All columns are text; typing happens in staging.

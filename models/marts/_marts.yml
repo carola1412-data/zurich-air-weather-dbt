@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: mart_air_weather_hourly
+    description: >
+      One row per station and hour with the main pollutants (PM10, PM2.5, NO2, O3)
+      pivoted to columns and the weather of the same hour.
+    columns:
+      - name: observed_at_utc
+        data_tests:
+          - not_null
+      - name: station_name
+        data_tests:
+          - not_null
+
+  - name: mart_air_weather_daily
+    description: >
+      One row per station and local calendar day (Europe/Zurich). PM daily means are only
+      reported when at least 18 hourly values exist; the WHO flags follow the same rule.
+    columns:
+      - name: observed_date_local
+        data_tests:
+          - not_null
+      - name: station_name
+        data_tests:
+          - not_null
+      - name: exceeds_who_pm10_24h
+        description: True when the PM10 daily mean is above the WHO 2021 guideline of 45 µg/m3.
+      - name: exceeds_who_pm25_24h
+        description: True when the PM2.5 daily mean is above the WHO 2021 guideline of 15 µg/m3.

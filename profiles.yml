@@ -1,0 +1,7 @@
+zurich_air_weather:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/zurich.duckdb
+      threads: 2

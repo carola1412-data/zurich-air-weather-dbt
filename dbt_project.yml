@@ -1,0 +1,17 @@
+name: zurich_air_weather
+version: "1.0.0"
+config-version: 2
+
+profile: zurich_air_weather
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  zurich_air_weather:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
