@@ -37,6 +37,20 @@ dbt build --profiles-dir .
 dbt docs generate --profiles-dir . && dbt docs serve --profiles-dir .
 ```
 
+## Dashboard (GitHub Pages)
+
+`docs/index.html` is a static dashboard (plain HTML, CSS and JavaScript, no build step) with a station filter, a period filter, PM10 and PM2.5 against the WHO guidelines, temperature, PM10 against wind, and a monthly table. It reads `docs/data/daily.json`.
+
+```bash
+dbt build --profiles-dir .
+python scripts/export_dashboard_data.py      # writes docs/data/daily.json
+git add docs/data/daily.json && git commit -m "Update dashboard data" && git push
+```
+
+To publish it: on GitHub, **Settings → Pages → Build and deployment → Deploy from a branch**, choose branch `main` and folder `/docs`. The page is then served at `https://<user>.github.io/zurich-air-weather-dbt/`.
+
+To look at it locally: `python -m http.server --directory docs` and open http://localhost:8000.
+
 ## Tests
 
 Schema tests (`not_null`, `unique`) on keys, plus singular tests in `tests/` for the grain of the staging and daily models and for plausible value ranges.
