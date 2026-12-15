@@ -175,7 +175,7 @@ function init() {
   const sel = $("station");
   DATA.stations.forEach((s) => {
     const o = document.createElement("option");
-    o.value = s; o.textContent = s; sel.appendChild(o);
+    o.value = s; o.textContent = s.replace(/^Zch_/, ""); sel.appendChild(o);
   });
   state.station = DATA.stations[0];
   sel.addEventListener("change", () => { state.station = sel.value; render(); });
